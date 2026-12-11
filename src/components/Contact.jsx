@@ -36,8 +36,7 @@ export default function Contact() {
       return;
     }
 
-    const web3FormsKey =
-      import.meta.env.VITE_WEB3FORMS_KEY || '53f43f3c-dd71-4bc1-b6db-a59a7f4d8428';
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
     setSubmitting(true);
     setStatus('Sending your enquiry...');
