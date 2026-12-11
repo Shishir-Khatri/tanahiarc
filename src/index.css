@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4efe8;
+  --bg2: #ebe3d8;
+  --ink: #1b1713;
+  --mute: #6f655a;
+  --line: rgba(27, 23, 19, 0.16);
+  --gold: #a9803f;
+  --dark: #1b1713;
+  --light: #f4efe8;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e;
+    --bg2: #1e1914;
+    --ink: #efe8dd;
+    --mute: #a09585;
+    --line: rgba(239, 232, 221, 0.16);
+    --gold: #c9a46a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15110e;
+  --bg2: #1e1914;
+  --ink: #efe8dd;
+  --mute: #a09585;
+  --line: rgba(239, 232, 221, 0.16);
+  --gold: #c9a46a;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lock {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.wrap {
+  width: min(1240px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Loader */
+@keyframes bar {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes drip {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-rise {
+  animation: rise 1.1s var(--ease) both;
+}
+
+.animate-bar {
+  animation: bar 1.4s 0.2s var(--ease) forwards;
+}
+
+.animate-float {
+  animation: float 9s ease-in-out infinite;
+}
+
+.animate-mq {
+  animation: mq 38s linear infinite;
+}
+
+.scroll-drip::after {
+  content: "";
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: drip 2s infinite;
+}
+
+/* Editorial button */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.05rem 2rem;
+  border: 1px solid currentColor;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--sans);
+  position: relative;
+  overflow: hidden;
+  transition: color 0.5s, border-color 0.5s;
+  isolation: isolate;
+}
+
+.btn-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease);
+  z-index: -1;
+}
+
+.btn-editorial:hover {
+  color: #15110e;
+  border-color: var(--gold);
+}
+
+.btn-editorial:hover::before {
+  transform: none;
+}
+
+/* Reveal on scroll */
+.rv {
+  opacity: 0;
+  transform: translateY(46px);
+  transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+.clip {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.5s var(--ease);
+}
+
+.clip.in {
+  clip-path: inset(0);
+}
+
+:not(input):not(textarea):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rv,
+  .clip {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
