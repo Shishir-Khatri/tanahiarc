@@ -30,7 +30,7 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-[calc(100svh-96px)] md:min-h-[100svh] flex items-center md:items-end text-[#f4efe8] bg-[var(--dark)] overflow-hidden pt-20 pb-8 md:pt-32 md:pb-16 lg:pb-24"
+      className="relative min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] md:min-h-screen md:min-h-[100dvh] flex items-center md:items-end text-[#f4efe8] bg-[var(--dark)] overflow-hidden pt-20 pb-8 md:pt-32 md:pb-16 lg:pb-24"
     >
       <div
         ref={bgRef}
