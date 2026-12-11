@@ -30,7 +30,7 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-[100svh] flex items-end text-[#f4efe8] bg-[var(--dark)] overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pb-24"
+      className="relative min-h-[calc(100svh-96px)] md:min-h-[100svh] flex items-center md:items-end text-[#f4efe8] bg-[var(--dark)] overflow-hidden pt-20 pb-8 md:pt-32 md:pb-16 lg:pb-24"
     >
       <div
         ref={bgRef}
@@ -48,7 +48,7 @@ export default function Hero() {
 
       <div
         aria-hidden="true"
-        className="animate-float absolute right-[max(5vw,1.25rem)] top-[18vh] w-[min(34vw,380px)] max-[720px]:w-[60vw] max-[720px]:opacity-40 aspect-[3/4.4] border border-[rgba(201,164,106,0.5)] rounded-t-full overflow-hidden shadow-[inset_0_0_90px_rgba(201,164,106,0.18)] z-[1]"
+        className="hidden md:block animate-float absolute right-[max(5vw,1.25rem)] top-[18vh] w-[min(34vw,380px)] aspect-[3/4.4] border border-[rgba(201,164,106,0.5)] rounded-t-full overflow-hidden shadow-[inset_0_0_90px_rgba(201,164,106,0.18)] z-[1]"
       >
         <img
           src={HERO_ARCH_IMAGE}
